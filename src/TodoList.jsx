@@ -1,10 +1,11 @@
 import React,{useState} from 'react'
+import TodoItem from './TodoItem'
 
 export default function TodoList() {
-  const [tasks, setTasks] = useState([
-    "ללמוד React",
+  const [tasks] = useState([
+    "React ללמוד",
     "להכין שיעורי בית",
-    "לצאת להליכה"
+    "הליכה"
   ]);
 
   return (
@@ -12,7 +13,7 @@ export default function TodoList() {
       <h2>רשימת משימות</h2>
       <ul>
         {tasks.map((task, index) => (
-          <li key={index}>{task}</li>
+          <TodoItem key={index} task={task} />
         ))}
       </ul>
     </div>
