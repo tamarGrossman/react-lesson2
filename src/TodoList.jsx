@@ -2,6 +2,8 @@ import React, { useState } from 'react';
 import TodoItem from './TodoItem';
 import TodoForm from './TodoForm';
 import Dialog from './Dialog';
+import LoginForm from './LoginForm';
+
 
 export default function TodoList() {
   const [tasks, setTasks] = useState([
@@ -11,6 +13,7 @@ export default function TodoList() {
   ]);
 
   const [dialog, setDialog] = useState({ show: false, type: "", task: null, title: "", message: "" });
+  const [loggedInUser, setLoggedInUser] = useState(null); // <--- משתמש מחובר
 
   // --- פונקציות ---
   function addTask(title) {
@@ -57,7 +60,9 @@ export default function TodoList() {
     setDialog({ ...dialog, show: false, task: null });
   }
 
-  // --- JSX ---
+ if (!loggedInUser) {
+    return <LoginForm onLogin={setLoggedInUser} />;
+  }
   return (
     <div>
       <h2>רשימת משימות</h2>
