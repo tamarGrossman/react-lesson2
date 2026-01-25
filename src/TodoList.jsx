@@ -3,9 +3,9 @@ import TodoItem from './TodoItem'
 
 export default function TodoList() {
   const [tasks,setTasks] = useState([
-    "React ללמוד",
-    "להכין שיעורי בית",
-    "הליכה"
+     { id: 1, title: "React ללמוד", done: false },
+    { id: 2, title: "להכין שיעורי בית", done: true },
+    { id: 3, title: "הליכה", done: false }
   ]);
 
     const [newTask, setNewTask] = useState("");
