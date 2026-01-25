@@ -20,19 +20,34 @@ export default function TodoList() {
 
     setTasks([...tasks, newTaskObj]);
   }
+  function markDone(id) {
+    const updatedTasks = tasks.map(task =>
+      task.id === id ? { ...task, done: true } : task
+    );
+    setTasks(updatedTasks);
+  }
+    function deleteTask(id) {
+    const updatedTasks = tasks.filter(task => task.id !== id);
+    setTasks(updatedTasks);
+  }
+
 
   return (
     <div>
       <h2>רשימת משימות</h2>
-
-      {/* מציגים את קומפוננטת הטופס */}
       <TodoForm addTask={addTask} />
 
       <ul>
-        {tasks.map((task) => (
-          <TodoItem key={task.id} task={task} />
+        {tasks.map(task => (
+          <TodoItem
+            key={task.id}
+            task={task}
+            markDone={markDone}
+            deleteTask={deleteTask}
+          />
         ))}
       </ul>
     </div>
   );
 }
+
