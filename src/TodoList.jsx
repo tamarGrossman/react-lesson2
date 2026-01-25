@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import TodoItem from './TodoItem';
 import TodoForm from './TodoForm';
+import Dialog from './Dialog';
 
 export default function TodoList() {
   const [tasks, setTasks] = useState([
@@ -9,6 +10,9 @@ export default function TodoList() {
     { id: 3, title: "הליכה", done: false }
   ]);
 
+  const [dialog, setDialog] = useState({ show: false, type: "", task: null, title: "", message: "" });
+
+  // --- פונקציות ---
   function addTask(title) {
     if (tasks.some(task => task.title === title)) return;
 
@@ -17,37 +21,68 @@ export default function TodoList() {
       title,
       done: false
     };
-
     setTasks([...tasks, newTaskObj]);
+
+    setDialog({
+      show: true,
+      type: "info",
+      title: "המשימה נוספה בהצלחה!",
+      message: `המשימה "${title}" נוספה לרשימה.`,
+      task: null
+    });
   }
+
   function markDone(id) {
-    const updatedTasks = tasks.map(task =>
-      task.id === id ? { ...task, done: true } : task
-    );
-    setTasks(updatedTasks);
-  }
-    function deleteTask(id) {
-    const updatedTasks = tasks.filter(task => task.id !== id);
-    setTasks(updatedTasks);
+    setTasks(tasks.map(task => task.id === id ? { ...task, done: true } : task));
   }
 
+  function requestDelete(task) {
+    setDialog({
+      show: true,
+      type: "confirm",
+      title: "אישור מחיקה",
+      message: `האם למחוק את המשימה "${task.title}"?`,
+      task: task
+    });
+  }
 
+  function confirmDelete() {
+    if (dialog.task) {
+      setTasks(tasks.filter(t => t.id !== dialog.task.id));
+    }
+    setDialog({ ...dialog, show: false, task: null });
+  }
+
+  function closeDialog() {
+    setDialog({ ...dialog, show: false, task: null });
+  }
+
+  // --- JSX ---
   return (
     <div>
       <h2>רשימת משימות</h2>
       <TodoForm addTask={addTask} />
-
       <ul>
         {tasks.map(task => (
           <TodoItem
             key={task.id}
             task={task}
             markDone={markDone}
-            deleteTask={deleteTask}
+            confirmDelete={requestDelete}
           />
         ))}
       </ul>
+
+      {dialog.show && (
+        <Dialog
+          bgColor="lightblue"
+          onClose={closeDialog}
+          onConfirm={dialog.type === "confirm" ? confirmDelete : undefined}
+          title={dialog.title}
+          message={dialog.message}
+          showConfirmButtons={dialog.type === "confirm"}
+        />
+      )}
     </div>
   );
 }
-
