@@ -11,13 +11,20 @@ export default function TodoList() {
     const [newTask, setNewTask] = useState("");
 
   function handleAddTask(e) {
-    e.preventDefault();
-    if (newTask.trim() === "") return;
-    if (tasks.includes(newTask.trim())) return;
+  e.preventDefault();
+  const trimmedTask = newTask.trim();
+  if (trimmedTask === "") return;
+  if (tasks.some(task => task.title === trimmedTask)) return;
 
-    setTasks([...tasks, newTask.trim()]);
-    setNewTask("");
-  }
+  const taskObj = { // <-- שינינו את השם
+    id: tasks.length > 0 ? tasks[tasks.length - 1].id + 1 : 1,
+    title: trimmedTask,
+    done: false
+  };
+
+  setTasks([...tasks, taskObj]);
+  setNewTask("");
+}
 
   return (
     <div>
